@@ -1,0 +1,26 @@
+{
+  "name": "PrivacyGuard — Client-Side PII Protection",
+  "short_name": "PrivacyGuard",
+  "description": "Intelligent Client-Side PII Detection, Privacy Protection & Data Sanitization Platform. Detect. Protect. Verify. Share Safely.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1628",
+  "theme_color": "#0f2342",
+  "categories": ["security", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

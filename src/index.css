@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pg-navy: #071122;
+    --pg-navy-mid: #0f2342;
+    --pg-blue: #1d4ed8;
+    --pg-sky: #0284c7;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    scroll-behavior: smooth;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes pg-pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes pg-radar-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes pg-radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pg-scan-sweep {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(480%);
+    opacity: 0;
+  }
+}
+
+@keyframes pg-float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(4px);
+  }
+}
+
+@keyframes pg-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pg-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pg-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pg-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pg-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pg-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pg-particle-rise {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-85px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pg-dash-flow {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pg-matrix-scroll {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes pg-wave-slide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.pg-animate-pulse {
+  animation: pg-pulse-subtle 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.pg-radar-ring {
+  animation: pg-radar-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.pg-radar-ring-delayed {
+  animation: pg-radar-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s infinite;
+}
+
+.pg-radar-sweep {
+  animation: pg-radar-sweep 7s linear infinite;
+}
+
+.pg-scan-beam {
+  animation: pg-scan-sweep 2.8s ease-in-out infinite;
+}
+
+.pg-float {
+  animation: pg-float 5.5s ease-in-out infinite;
+}
+
+.pg-breathe {
+  animation: pg-breathe 7s ease-in-out infinite;
+}
+
+.pg-orbit {
+  animation: pg-orbit 18s linear infinite;
+}
+
+.pg-orbit-reverse {
+  animation: pg-orbit-reverse 14s linear infinite;
+}
+
+.pg-gradient-animated {
+  background-size: 240% 240%;
+  animation: pg-gradient-flow 9s ease infinite;
+}
+
+.pg-page-enter {
+  animation: pg-fade-slide-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pg-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: pg-shimmer 2.1s infinite;
+}
+
+.pg-particle-1 {
+  animation: pg-particle-rise 4.8s ease-in-out infinite;
+}
+
+.pg-particle-2 {
+  animation: pg-particle-rise 5.6s ease-in-out 1.4s infinite;
+}
+
+.pg-particle-3 {
+  animation: pg-particle-rise 6.2s ease-in-out 2.5s infinite;
+}
+
+.pg-dash-flow {
+  stroke-dasharray: 12 12;
+  animation: pg-dash-flow 6s linear infinite;
+}
+
+.pg-matrix-scroll {
+  animation: pg-matrix-scroll 22s linear infinite;
+}
+
+.pg-wave-slide {
+  animation: pg-wave-slide 16s linear infinite;
+}
+
+/* Vibrant Animated Gradient Text Classes */
+.pg-text-aurora {
+  background-image: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6, #34d399, #38bdf8);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pg-gradient-flow 7s ease infinite;
+}
+
+.pg-text-cyber {
+  background-image: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6, #2dd4bf);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pg-gradient-flow 8s ease infinite;
+}
+
+.pg-text-emerald {
+  background-image: linear-gradient(90deg, #34d399, #38bdf8, #818cf8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pg-gradient-flow 7s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-animate-pulse,
+  .pg-radar-ring,
+  .pg-radar-ring-delayed,
+  .pg-radar-sweep,
+  .pg-scan-beam,
+  .pg-float,
+  .pg-breathe,
+  .pg-orbit,
+  .pg-orbit-reverse,
+  .pg-gradient-animated,
+  .pg-page-enter,
+  .pg-shimmer,
+  .pg-particle-1,
+  .pg-particle-2,
+  .pg-particle-3,
+  .pg-dash-flow,
+  .pg-matrix-scroll,
+  .pg-wave-slide,
+  .pg-text-aurora,
+  .pg-text-cyber,
+  .pg-text-emerald {
+    animation: none !important;
+  }
+}
+
+/* Custom thin scrollbars for side-by-side comparison panels */
+.pg-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.pg-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pg-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.pg-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
